@@ -1,17 +1,35 @@
-<p align="center">
-  <img src="assets/cover.png" alt="infra-ops-playbook · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-pt.png" alt="GaviOps" width="100%"></p>
 
-[🇺🇸 English](README.md) | **🇧🇷 Português**
+<h1 align="center">GaviOps</h1>
+<p align="center"><b>Manual de operação de infraestrutura: scripts prontos e casos reais de troubleshooting, anonimizados.</b></p>
 
-# 🛠️ infra-ops-playbook: manual de operação de infraestrutura
+<div align="center">
 
-[![Lint CI](https://github.com/gavicode/infra-ops-playbook/actions/workflows/lint.yml/badge.svg)](https://github.com/gavicode/infra-ops-playbook/actions/workflows/lint.yml)
+[![Lint CI](https://github.com/gavicode/GaviOps/actions/workflows/lint.yml/badge.svg)](https://github.com/gavicode/GaviOps/actions/workflows/lint.yml)
 [![Linux / Bash](https://img.shields.io/badge/Linux-Bash-4EAA25.svg)](linux/)
 [![PowerShell](https://img.shields.io/badge/Windows-PowerShell-5391FE.svg)](windows/)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](templates/docker-compose.yml)
 [![Nginx mTLS](https://img.shields.io/badge/Nginx-mTLS-009639.svg)](templates/nginx/mtls.conf)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
+
+</div>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
+## ▶ Veja funcionando
+
+<a href="https://gavicode.github.io/assets/video/ops.mp4"><img src="assets/gavi/demo.gif" alt="GaviOps demo" width="100%"></a>
+
+<sub>Clique para ver o vídeo completo · dados 100% fictícios</sub>
+
+## Em 30 segundos
+
+| | |
+|---|---|
+| **A dor** | Os mesmos problemas de Windows, Active Directory, Linux e Docker voltavam e alguém sempre investigava do zero. |
+| **O que faz** | Playbook com scripts Windows/Linux sanitizados e casos reais: sintoma, causa raiz e correção. |
+| **O resultado** | Diagnóstico mais rápido e conhecimento que não some quando alguém sai da equipe. |
+| **Para quem é** | Times de TI e infraestrutura que não querem investigar do zero o que já foi resolvido. |
 
 Scripts, modelos e casos reais do dia a dia de quem cuida de uma infraestrutura mista: **Windows Server e Active Directory, Linux, Docker e Nginx**. Tudo saiu de um ambiente real com cerca de 80 unidades, uns 400 computadores Windows, um banco SQL Server central, robôs de automação e um help desk de código aberto.
 

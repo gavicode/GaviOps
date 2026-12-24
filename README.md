@@ -1,17 +1,35 @@
-<p align="center">
-  <img src="assets/cover.png" alt="infra-ops-playbook · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviOps" width="100%"></p>
 
-**🇺🇸 English** | [🇧🇷 Português](README.pt-BR.md)
+<h1 align="center">GaviOps</h1>
+<p align="center"><b>Infrastructure operations playbook: ready-to-use scripts and real troubleshooting cases, anonymized.</b></p>
 
-# 🛠️ infra-ops-playbook
+<div align="center">
 
-[![Lint CI](https://github.com/gavicode/infra-ops-playbook/actions/workflows/lint.yml/badge.svg)](https://github.com/gavicode/infra-ops-playbook/actions/workflows/lint.yml)
+[![Lint CI](https://github.com/gavicode/GaviOps/actions/workflows/lint.yml/badge.svg)](https://github.com/gavicode/GaviOps/actions/workflows/lint.yml)
 [![Linux / Bash](https://img.shields.io/badge/Linux-Bash-4EAA25.svg)](linux/)
 [![PowerShell](https://img.shields.io/badge/Windows-PowerShell-5391FE.svg)](windows/)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](templates/docker-compose.yml)
 [![Nginx mTLS](https://img.shields.io/badge/Nginx-mTLS-009639.svg)](templates/nginx/mtls.conf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+</div>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
+## ▶ See it working
+
+<a href="https://gavicode.github.io/assets/video/ops.mp4"><img src="assets/gavi/demo.gif" alt="GaviOps demo" width="100%"></a>
+
+<sub>Click to watch the full video · 100% fictional data</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | The same Windows, Active Directory, Linux and Docker problems kept coming back and someone always started from scratch. |
+| **What it does** | A playbook with sanitized Windows/Linux scripts and real cases: symptom, root cause and fix. |
+| **The result** | Faster diagnosis and knowledge that doesn't vanish when someone leaves the team. |
+| **Who it's for** | IT and infrastructure teams that don't want to investigate from scratch what was already solved. |
 
 Hybrid infrastructure (**Linux + Windows/AD + Docker + Nginx mTLS**), observability, and operational automation playbook derived from a real multi-site environment (~80 sites, ~400 Windows workstations, a central SQL Server business system, automation bots and an open-source help desk).
 
