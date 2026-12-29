@@ -44,7 +44,7 @@ Para quem é chamado quando algo para: serviço do Windows que não sobe nem com
 ## O que você ganha
 
 - **Scripts prontos e revisados automaticamente** (ShellCheck e PSScriptAnalyzer a cada mudança).
-- **Modo de simulação** (`-WhatIf`) nos scripts do Windows, para ver o que vai mudar antes de mudar.
+- **Modo de simulação** (`-WhatIf`) no script que repara permissões, para ver o que vai mudar antes de mudar.
 - **15 casos reais de solução de problemas**, com sintoma, causa, correção e resultado, em [docs/RELATORIO-TECNICO.md](docs/RELATORIO-TECNICO.md).
 
 ---

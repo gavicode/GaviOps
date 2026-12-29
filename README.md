@@ -46,7 +46,7 @@ Here are the scripts that fixed those problems and how each one was diagnosed.
 **What you gain**
 
 - **Ready scripts, checked automatically** (ShellCheck and PSScriptAnalyzer on every change).
-- **A preview mode** (`-WhatIf`) on the Windows scripts, to see what will change before it changes.
+- **A preview mode** (`-WhatIf`) on the permission repair script, to see what will change before it changes.
 - **15 real troubleshooting cases** with symptom, root cause, fix and result.
 
 ---

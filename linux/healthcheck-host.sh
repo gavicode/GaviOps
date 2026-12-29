@@ -99,12 +99,19 @@ elif [[ $status -eq 1 ]]; then label="WARN"
 else label="CRIT"
 fi
 
+# Texto pronto para ir entre aspas num JSON (barra, aspas e caracteres de controle)
+json_escape() {
+  local t="$1"
+  t="${t//\\/\\\\}"; t="${t//\"/\\\"}"; t="${t//$'\t'/ }"; t="${t//$'\n'/ }"
+  printf '%s' "$t" | tr -d '\000-\037'
+}
+
 if [[ "$OUTPUT" == "json" ]]; then
   printf '{"host":"%s","status":"%s","checked_at":"%s","findings":[' \
-    "$(hostname)" "$label" "$(date -Is)"
+    "$(json_escape "$(hostname)")" "$label" "$(date -Is)"
   sep=""
   for f in "${findings[@]}"; do
-    printf '%s"%s"' "$sep" "${f//\"/\\\"}"; sep=","
+    printf '%s"%s"' "$sep" "$(json_escape "$f")"; sep=","
   done
   printf ']}\n'
 else

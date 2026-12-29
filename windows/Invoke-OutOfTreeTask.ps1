@@ -27,16 +27,22 @@ param(
     [Parameter(Mandatory)][ValidateScript({ Test-Path $_ -PathType Leaf })]
     [string]$ScriptPath,
     [ValidateRange(10, 3600)][int]$DelaySeconds = 45,
-    [string]$TaskName = ('OneShot-Maintenance-{0:yyyyMMddHHmmss}' -f (Get-Date))
+    [ValidatePattern('^[\w .-]+$')][string]$TaskName = ('OneShot-Maintenance-{0:yyyyMMddHHmmss}' -f (Get-Date))
 )
 
 $ErrorActionPreference = 'Stop'
 
 # Pasta de trabalho fora da pasta da aplicação (que pode ser apagada pelo próprio script)
-$work = Join-Path $env:ProgramData 'OneShotMaintenance'
-New-Item -ItemType Directory -Force -Path $work | Out-Null
-# Só SYSTEM e Administradores (por SID) leem/gravam ali
-& icacls.exe $work /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
+# Nome novo a cada execução: qualquer usuário pode criar pastas em ProgramData, e uma pasta de nome
+# fixo criada antes por ele continuaria dele, com o script que vai rodar como SYSTEM.
+# A pasta já nasce fechada (dono Administradores, sem herança, só SYSTEM e Administradores): criar e
+# fechar depois deixaria um instante em que outro usuário conseguiria abri-la.
+$work = Join-Path $env:ProgramData ('OneShotMaintenance-{0}' -f [guid]::NewGuid().ToString('N'))
+$acl = New-Object Security.AccessControl.DirectorySecurity
+$acl.SetSecurityDescriptorSddlForm('O:BAG:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)')
+$dir = New-Object IO.DirectoryInfo $work
+if ($dir.Exists) { throw "A pasta $work já existe." }
+if ($PSVersionTable.PSVersion.Major -ge 6) { [IO.FileSystemAclExtensions]::Create($dir, $acl) } else { $dir.Create($acl) }
 
 $script = Join-Path $work ("{0}.ps1" -f $TaskName)
 $log = Join-Path $work ("{0}.log" -f $TaskName)
