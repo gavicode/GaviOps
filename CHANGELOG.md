@@ -8,6 +8,7 @@
   underscore.
 - `healthcheck-host.sh --json`: a backslash or control character in a name no longer breaks the JSON.
 - Automatic tests of the Linux scripts and of `Invoke-OutOfTreeTask.ps1` on every change.
+- PSScriptAnalyzer warnings now stop a change, not only errors.
 - The automatic checks have read-only permissions and use a fixed version of the GitHub action.
 - Security policy with a private contact and an answer time.
 
